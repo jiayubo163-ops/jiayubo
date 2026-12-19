@@ -1,0 +1,32 @@
+name: DAYLOG
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 11.0.0
+targets:
+  DAYLOG:
+    type: application
+    platform: iOS
+    sources:
+      - path: DAYLOG
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.daylog
+        PRODUCT_NAME: DAYLOG
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: DAYLOG
+        CODE_SIGNING_ALLOWED: NO
+    dependencies:
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFirestore
+      - package: Firebase
+        product: FirebaseStorage
